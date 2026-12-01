@@ -13,7 +13,7 @@
         <h1>Equipes</h1>
         <p class="sub">Equipes de ciclismo, atletismo ou ambas, com a quantidade de atletas de cada uma.</p>
     </div>
-    <a class="btn btn-primario" href="{% url 'equipe_form' %}">+ Nova equipe</a>
+    <a class="btn btn-primario" href="{% url 'equipes:nova' %}">+ Nova equipe</a>
 </div>
 <section class="painel">
     <div class="barra">
@@ -37,7 +37,7 @@
                 <td>{{ equipe.cidade }}</td>
                 <td><span class="tag {% if equipe.modalidade == 'ciclismo' %}cic{% elif equipe.modalidade == 'atletismo' %}atl{% else %}amb{% endif %}">{{ equipe.modalidade_nome }}</span></td>
                 <td>{{ equipe.atletas }}</td>
-                <td><div class="acoes-linha"><a class="mini" href="{% url 'equipe_form' %}">Editar</a><a class="mini perigo" href="#">Excluir</a></div></td>
+                <td><div class="acoes-linha"><a class="mini" href="{% url 'equipes:nova' %}">Editar</a><a class="mini perigo" href="#">Excluir</a></div></td>
             </tr>
             {% endfor %}
         </tbody>

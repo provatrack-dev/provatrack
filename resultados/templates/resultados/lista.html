@@ -14,9 +14,9 @@
                 <h1>Resultados</h1>
                 <p class="sub">Classificação final de cada prova, com posição, tempo e pontos de cada atleta.</p>
             </div>
-            <a class="btn btn-primario" href="{% url 'resultado_form' %}">+ Lançar resultado</a>
+            <a class="btn btn-primario" href="{% url 'resultados:novo' %}">+ Lançar resultado</a>
         </div>
-        <div class="tabs"><a href="{% url 'resultado_lista' %}" class="on">Resultados por prova</a><a href="{% url 'ranking_geral' %}">Ranking geral</a></div>
+        <div class="tabs"><a href="{% url 'resultados:lista' %}" class="on">Resultados por prova</a><a href="{% url 'resultados:ranking' %}">Ranking geral</a></div>
         <div class="provabox">
             <select>{% for nome in provas_opcoes %}<option>{{ nome }}</option>{% endfor %}</select>
             <div class="chips">
@@ -43,7 +43,7 @@
                         <td>{% if r.equipe %}{{ r.equipe }}{% else %}<span class="tag avulso">Avulso</span>{% endif %}</td>
                         <td class="tempo">{{ r.tempo }}</td>
                         <td class="pts">{{ r.pontos }}</td>
-                        <td><div class="acoes-linha"><a class="mini" href="{% url 'resultado_form' %}">Editar</a><a class="mini perigo" href="#">Excluir</a></div></td>
+                        <td><div class="acoes-linha"><a class="mini" href="{% url 'resultados:novo' %}">Editar</a><a class="mini perigo" href="#">Excluir</a></div></td>
                     </tr>
                     {% endfor %}
                 </tbody>
