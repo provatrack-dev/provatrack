@@ -34,11 +34,13 @@
             <tr data-nome="{{ equipe.nome }}" data-sigla="{{ equipe.sigla }}" data-modalidade="{{ equipe.modalidade }}">
                 <td><b style="color:var(--principal);font-weight:600">{{ equipe.nome }}</b></td>
                 <td><span class="sigla">{{ equipe.sigla }}</span></td>
-                <td>{{ equipe.cidade }}</td>
-                <td><span class="tag {% if equipe.modalidade == 'ciclismo' %}cic{% elif equipe.modalidade == 'atletismo' %}atl{% else %}amb{% endif %}">{{ equipe.modalidade_nome }}</span></td>
-                <td>{{ equipe.atletas }}</td>
+                <td>{{ equipe.cidade_uf }}</td>
+                <td><span class="tag {% if equipe.modalidade == 'ciclismo' %}cic{% elif equipe.modalidade == 'atletismo' %}atl{% else %}amb{% endif %}">{{ equipe.get_modalidade_display }}</span></td>
+                <td>{{ equipe.qtd_atletas }}</td>
                 <td><div class="acoes-linha"><a class="mini" href="{% url 'equipes:nova' %}">Editar</a><a class="mini perigo" href="#">Excluir</a></div></td>
             </tr>
+            {% empty %}
+            <tr><td colspan="6">Nenhuma equipe cadastrada.</td></tr>
             {% endfor %}
         </tbody>
     </table>
