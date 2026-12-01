@@ -19,3 +19,8 @@ class Equipe(models.Model):
 
     def __str__(self):
         return self.nome
+
+    @property
+    def cidade_uf(self):
+        # Mostra "Cidade/UF"; se faltar um dos dois, mostra só o que existe.
+        return '/'.join(parte for parte in (self.cidade, self.uf) if parte)
