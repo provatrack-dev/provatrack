@@ -1,6 +1,10 @@
 from django.urls import path
 
-from . import views, views_atletas, views_equipes, views_provas, views_resultados
+from atletas import views as views_atletas
+from core import views
+from equipes import views as views_equipes
+from provas import views as views_provas
+from resultados import views as views_resultados
 
 urlpatterns = [
     # Início e login

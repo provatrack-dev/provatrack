@@ -38,7 +38,12 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'core',
+    'equipes',
+    'atletas',
+    'provas',
+    'resultados',
 ]
+
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
