@@ -15,7 +15,7 @@
             </div>
             <div class="chips"><span class="chip on">Geral</span><span class="chip">Ciclismo</span><span class="chip">Atletismo</span></div>
         </div>
-        <div class="tabs"><a href="{% url 'resultado_lista' %}">Resultados por prova</a><a href="{% url 'ranking_geral' %}" class="on">Ranking geral</a></div>
+        <div class="tabs"><a href="{% url 'resultados:lista' %}">Resultados por prova</a><a href="{% url 'resultados:ranking' %}" class="on">Ranking geral</a></div>
         <section class="podio">
             {% for p in podio %}
             <div class="pc {{ p.classe }}"><div class="medalha" style="background:{{ p.cor }}">{{ p.item.pos }}</div><div class="nome">{{ p.item.nome }}</div><div class="eq">{{ p.item.equipe }}</div><div class="pt">{{ p.item.pontos }} <small>pts</small></div></div>

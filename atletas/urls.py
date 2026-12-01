@@ -1,0 +1,10 @@
+from django.urls import path
+
+from . import views
+
+app_name = 'atletas'
+
+urlpatterns = [
+    path('', views.atleta_lista, name='lista'),
+    path('novo/', views.atleta_form, name='novo'),
+]

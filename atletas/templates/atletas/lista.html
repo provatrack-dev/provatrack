@@ -13,7 +13,7 @@
         <h1>Atletas</h1>
         <p class="sub">Cadastro de atletas de ciclismo e atletismo, com ou sem equipe.</p>
     </div>
-    <a class="btn btn-primario" href="{% url 'atleta_form' %}">+ Novo atleta</a>
+    <a class="btn btn-primario" href="{% url 'atletas:novo' %}">+ Novo atleta</a>
 </div>
 <section class="painel">
     <div class="barra">
@@ -39,7 +39,7 @@
                 <td><span class="tag {% if atleta.modalidade == 'ciclismo' %}cic{% else %}atl{% endif %}">{{ atleta.modalidade_nome }}</span></td>
                 <td>{{ atleta.cidade }}</td>
                 <td>{% if atleta.equipe %}{{ atleta.equipe }}{% else %}<span class="tag avulso">Avulso</span>{% endif %}</td>
-                <td><div class="acoes-linha"><a class="mini" href="{% url 'atleta_form' %}">Editar</a><a class="mini perigo" href="#">Excluir</a></div></td>
+                <td><div class="acoes-linha"><a class="mini" href="{% url 'atletas:novo' %}">Editar</a><a class="mini perigo" href="#">Excluir</a></div></td>
             </tr>
             {% endfor %}
         </tbody>

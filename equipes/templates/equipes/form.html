@@ -9,7 +9,7 @@
 
 {% block content %}
 <div class="form-box">
-    <div class="crumb"><a href="{% url 'equipe_lista' %}">Equipes</a> › <b>Nova equipe</b></div>
+    <div class="crumb"><a href="{% url 'equipes:lista' %}">Equipes</a> › <b>Nova equipe</b></div>
     <h1>Nova equipe</h1>
     <p class="sub">Cadastre a equipe e escolha em qual modalidade ela compete.</p>
     <form class="painel" method="post">
@@ -23,7 +23,7 @@
         </div>
         <div class="botoes">
             <button class="btn btn-primario" type="submit">Salvar equipe</button>
-            <a class="btn btn-secundario" href="{% url 'equipe_lista' %}">Cancelar</a>
+            <a class="btn btn-secundario" href="{% url 'equipes:lista' %}">Cancelar</a>
         </div>
     </form>
 </div>

@@ -9,7 +9,7 @@
 
 {% block content %}
 <div class="form-box">
-    <div class="crumb"><a href="{% url 'atleta_lista' %}">Atletas</a> › <b>Novo atleta</b></div>
+    <div class="crumb"><a href="{% url 'atletas:lista' %}">Atletas</a> › <b>Novo atleta</b></div>
     <h1>Novo atleta</h1>
     <p class="sub">Preencha os dados do atleta. A equipe é opcional: atleta sem equipe fica como avulso.</p>
     <form class="painel" method="post">
@@ -31,7 +31,7 @@
         </div>
         <div class="botoes">
             <button class="btn btn-primario" type="submit">Salvar atleta</button>
-            <a class="btn btn-secundario" href="{% url 'atleta_lista' %}">Cancelar</a>
+            <a class="btn btn-secundario" href="{% url 'atletas:lista' %}">Cancelar</a>
         </div>
     </form>
 </div>

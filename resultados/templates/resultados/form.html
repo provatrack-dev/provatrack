@@ -9,7 +9,7 @@
 
 {% block content %}
         <div class="form-box">
-            <div class="crumb"><a href="{% url 'resultado_lista' %}">Resultados</a> › <b>Lançar resultado</b></div>
+            <div class="crumb"><a href="{% url 'resultados:lista' %}">Resultados</a> › <b>Lançar resultado</b></div>
             <h1>Lançar resultado</h1>
             <p class="sub">Registre a posição, o tempo e os pontos de um atleta em uma prova.</p>
             <div class="aviso">Um atleta só pode ter <b>um resultado por prova</b>.</div>
@@ -24,7 +24,7 @@
                 </div>
                 <div class="botoes">
                     <button class="btn btn-primario" type="submit">Salvar resultado</button>
-                    <a class="btn btn-secundario" href="{% url 'resultado_lista' %}">Cancelar</a>
+                    <a class="btn btn-secundario" href="{% url 'resultados:lista' %}">Cancelar</a>
                 </div>
             </form>
         </div>
