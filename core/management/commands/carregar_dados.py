@@ -3,7 +3,10 @@ from datetime import datetime, timedelta
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
-from core.models import Atleta, Equipe, Prova, Resultado
+from atletas.models import Atleta
+from equipes.models import Equipe
+from provas.models import Prova
+from resultados.models import Resultado
 
 # Dados de exemplo iguais aos dos protótipos (docs/prototipos/).
 
