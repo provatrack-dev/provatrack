@@ -1,25 +1,15 @@
+from django.db.models import Count
 from django.shortcuts import render
 
-# Dados de exemplo (iguais aos do protótipo). No item 5 viram o model Equipe.
-EQUIPES = [
-    {'id': 1, 'nome': 'Serra Pedal', 'sigla': 'SPE', 'cidade': 'Pau dos Ferros/RN',
-     'modalidade': 'ciclismo', 'modalidade_nome': 'Ciclismo', 'atletas': 18},
-    {'id': 2, 'nome': 'Atletas do Oeste', 'sigla': 'ADO', 'cidade': 'Mossoró/RN',
-     'modalidade': 'atletismo', 'modalidade_nome': 'Atletismo', 'atletas': 24},
-    {'id': 3, 'nome': 'Pedal Potiguar', 'sigla': 'PPO', 'cidade': 'Apodi/RN',
-     'modalidade': 'ciclismo', 'modalidade_nome': 'Ciclismo', 'atletas': 12},
-    {'id': 4, 'nome': 'Corredores do Alto Oeste', 'sigla': 'CAO', 'cidade': 'Alexandria/RN',
-     'modalidade': 'atletismo', 'modalidade_nome': 'Atletismo', 'atletas': 15},
-    {'id': 5, 'nome': 'Sertão Sport', 'sigla': 'SSP', 'cidade': 'Caicó/RN',
-     'modalidade': 'ambas', 'modalidade_nome': 'Ambas', 'atletas': 21},
-]
+from .models import Equipe
 
 
 def equipe_lista(request):
+    equipes = Equipe.objects.annotate(qtd_atletas=Count('atletas'))
     contexto = {
-        'equipes': EQUIPES,
-        'mostrando': len(EQUIPES),
-        'total': 12,  # total de equipes cadastradas, como no protótipo
+        'equipes': equipes,
+        'mostrando': equipes.count(),
+        'total': equipes.count(),
     }
     return render(request, 'equipes/lista.html', contexto)
 
