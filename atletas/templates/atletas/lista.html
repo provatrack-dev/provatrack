@@ -35,12 +35,14 @@
         <tbody>
             {% for atleta in atletas %}
             <tr data-nome="{{ atleta.nome }}" data-modalidade="{{ atleta.modalidade }}" data-equipe="{{ atleta.equipe|default:'' }}">
-                <td><div class="pessoa"><div class="av">{{ atleta.iniciais }}</div><div><b>{{ atleta.nome }}</b><small>{{ atleta.sexo }} · {{ atleta.nascimento }}</small></div></div></td>
-                <td><span class="tag {% if atleta.modalidade == 'ciclismo' %}cic{% else %}atl{% endif %}">{{ atleta.modalidade_nome }}</span></td>
+                <td><div class="pessoa"><div class="av">{{ atleta.iniciais }}</div><div><b>{{ atleta.nome }}</b><small>{{ atleta.get_sexo_display }}{% if atleta.data_nascimento %} · {{ atleta.data_nascimento|date:'d/m/Y' }}{% endif %}</small></div></div></td>
+                <td><span class="tag {% if atleta.modalidade == 'ciclismo' %}cic{% else %}atl{% endif %}">{{ atleta.get_modalidade_display }}</span></td>
                 <td>{{ atleta.cidade }}</td>
                 <td>{% if atleta.equipe %}{{ atleta.equipe }}{% else %}<span class="tag avulso">Avulso</span>{% endif %}</td>
                 <td><div class="acoes-linha"><a class="mini" href="{% url 'atletas:novo' %}">Editar</a><a class="mini perigo" href="#">Excluir</a></div></td>
             </tr>
+            {% empty %}
+            <tr><td colspan="6">Nenhuma equipe cadastrada.</td></tr>
             {% endfor %}
         </tbody>
     </table>

@@ -30,3 +30,11 @@ class Atleta(models.Model):
 
     def __str__(self):
         return self.nome
+
+    @property
+    def iniciais(self):
+        # Primeira letra do primeiro e do último nome (ex.: Ana Beatriz Lima -> AL).
+        partes = self.nome.split()
+        if len(partes) == 1:
+            return partes[0][:2].upper()
+        return (partes[0][0] + partes[-1][0]).upper()
