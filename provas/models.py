@@ -24,3 +24,16 @@ class Prova(models.Model):
 
     def __str__(self):
         return self.nome
+
+    @property
+    def distancia_formatada(self):
+        # 80.00 -> "80 km"; 21.10 -> "21,1 km"
+        numero = format(self.distancia_km.normalize(), 'f').replace('.', ',')
+        return f'{numero} km'
+
+    @property
+    def status_texto(self):
+        # Texto da tela: o protótipo mostra "Inscrições abertas" no lugar de "Aberta".
+        if self.status == self.Status.ABERTA:
+            return 'Inscrições abertas'
+        return self.get_status_display()
