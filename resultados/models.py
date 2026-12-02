@@ -17,3 +17,15 @@ class Resultado(models.Model):
 
     def __str__(self):
         return f'{self.atleta} em {self.prova}: {self.posicao}º lugar'
+
+    @staticmethod
+    def formatar_tempo(tempo):
+        # timedelta -> "hh:mm:ss"
+        segundos = int(tempo.total_seconds())
+        horas, resto = divmod(segundos, 3600)
+        minutos, segundos = divmod(resto, 60)
+        return f'{horas:02d}:{minutos:02d}:{segundos:02d}'
+
+    @property
+    def tempo_formatado(self):
+        return self.formatar_tempo(self.tempo)

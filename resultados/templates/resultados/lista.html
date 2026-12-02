@@ -18,13 +18,13 @@
         </div>
         <div class="tabs"><a href="{% url 'resultados:lista' %}" class="on">Resultados por prova</a><a href="{% url 'resultados:ranking' %}">Ranking geral</a></div>
         <div class="provabox">
-            <select>{% for nome in provas_opcoes %}<option>{{ nome }}</option>{% endfor %}</select>
+            <select onchange="window.location = '?prova=' + this.value">{% for p in provas_opcoes %}<option value="{{ p.pk }}"{% if p.pk == prova.pk %} selected{% endif %}>{{ p.nome }}</option>{% endfor %}</select>
             <div class="chips">
-                <span class="chip on">{{ prova.modalidade }}</span>
-                <span class="chip">{{ prova.data }}</span>
+                <span class="chip on">{{ prova.get_modalidade_display }}</span>
+                <span class="chip">{{ prova.data|date:'d/m/Y' }}</span>
                 <span class="chip">{{ prova.local }}</span>
-                <span class="chip">{{ prova.distancia }}</span>
-                <span class="chip enc">{{ prova.status }}</span>
+                <span class="chip">{{ prova.distancia_formatada }}</span>
+                <span class="chip enc">{{ prova.get_status_display }}</span>
             </div>
         </div>
         <div class="kpis">
@@ -37,14 +37,16 @@
                 <thead><tr><th>Pos.</th><th>Atleta</th><th>Equipe</th><th>Tempo</th><th>Pontos</th><th>Ações</th></tr></thead>
                 <tbody>
                     {% for r in resultados %}
-                    <tr{% if r.pos <= 3 %} class="top"{% endif %}>
-                        <td><div class="pos{% if r.pos <= 3 %} p{{ r.pos }}{% endif %}">{{ r.pos }}</div></td>
-                        <td><div class="pessoa"><div class="av">{{ r.iniciais }}</div><b>{{ r.nome }}</b></div></td>
-                        <td>{% if r.equipe %}{{ r.equipe }}{% else %}<span class="tag avulso">Avulso</span>{% endif %}</td>
-                        <td class="tempo">{{ r.tempo }}</td>
+                    <tr{% if r.posicao <= 3 %} class="top"{% endif %}>
+                        <td><div class="pos{% if r.posicao <= 3 %} p{{ r.posicao }}{% endif %}">{{ r.posicao }}</div></td>
+                        <td><div class="pessoa"><div class="av">{{ r.atleta.iniciais }}</div><b>{{ r.atleta.nome }}</b></div></td>
+                        <td>{% if r.equipe %}{{ r.atleta.equipe }}{% else %}<span class="tag avulso">Avulso</span>{% endif %}</td>
+                        <td class="tempo">{{ r.tempo_formatado }}</td>
                         <td class="pts">{{ r.pontos }}</td>
                         <td><div class="acoes-linha"><a class="mini" href="{% url 'resultados:novo' %}">Editar</a><a class="mini perigo" href="#">Excluir</a></div></td>
                     </tr>
+                    {% empty %}
+                    <tr><td colspan="6">Nenhum resultado lançado para esta prova.</td></tr>
                     {% endfor %}
                 </tbody>
             </table>
