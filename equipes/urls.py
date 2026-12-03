@@ -7,4 +7,5 @@ app_name = 'equipes'
 urlpatterns = [
     path('', views.equipe_lista, name='lista'),
     path('nova/', views.equipe_form, name='nova'),
+    path('<int:pk>/editar/', views.equipe_editar, name='editar'),
 ]

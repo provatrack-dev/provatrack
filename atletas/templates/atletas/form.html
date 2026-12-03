@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Novo atleta{% endblock %}
+{% block title %}{% if atleta %}Editar atleta{% else %}Novo atleta{% endif %}{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'core/css/cadastros.css' %}">
@@ -9,23 +9,21 @@
 
 {% block content %}
 <div class="form-box">
-    <div class="crumb"><a href="{% url 'atletas:lista' %}">Atletas</a> › <b>Novo atleta</b></div>
-    <h1>Novo atleta</h1>
+    <div class="crumb"><a href="{% url 'atletas:lista' %}">Atletas</a> › <b>{% if atleta %}Editar atleta{% else %}Novo atleta{% endif %}</b></div>
+    <h1>{% if atleta %}Editar atleta{% else %}Novo atleta{% endif %}</h1>
     <p class="sub">Preencha os dados do atleta. A equipe é opcional: atleta sem equipe fica como avulso.</p>
     <form class="painel" method="post">
         {% csrf_token %}
         <div class="grid2">
-            <div class="campo cheio"><label for="nome">Nome <i>*</i></label><input id="nome" name="nome" type="text" placeholder="Nome completo do atleta"></div>
-            <div class="campo"><label for="nascimento">Data de nascimento</label><input id="nascimento" name="nascimento" type="text" placeholder="dd/mm/aaaa"></div>
-            <div class="campo"><label for="sexo">Sexo</label><select id="sexo" name="sexo"><option>Selecione</option><option>Masculino</option><option>Feminino</option></select></div>
-            <div class="campo"><label for="cidade">Cidade</label><input id="cidade" name="cidade" type="text" placeholder="Ex.: Pau dos Ferros"></div>
-            <div class="campo"><label for="modalidade">Modalidade</label><select id="modalidade" name="modalidade"><option>Selecione</option><option>Ciclismo</option><option>Atletismo</option></select></div>
-            <div class="campo cheio">
-                <label for="equipe">Equipe <span>(opcional)</span></label>
-                <select id="equipe" name="equipe">
-                    <option>Sem equipe (atleta avulso)</option>
-                    {% for equipe in equipes %}<option>{{ equipe }}</option>{% endfor %}
-                </select>
+            <div class="campo cheio{% if form.nome.errors %} tem-erro{% endif %}"><label for="{{ form.nome.id_for_label }}">Nome <i>*</i></label>{{ form.nome }}{% for erro in form.nome.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}</div>
+            <div class="campo{% if form.data_nascimento.errors %} tem-erro{% endif %}"><label for="{{ form.data_nascimento.id_for_label }}">Data de nascimento</label>{{ form.data_nascimento }}{% for erro in form.data_nascimento.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}</div>
+            <div class="campo{% if form.sexo.errors %} tem-erro{% endif %}"><label for="{{ form.sexo.id_for_label }}">Sexo</label>{{ form.sexo }}{% for erro in form.sexo.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}</div>
+            <div class="campo{% if form.cidade.errors %} tem-erro{% endif %}"><label for="{{ form.cidade.id_for_label }}">Cidade</label>{{ form.cidade }}{% for erro in form.cidade.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}</div>
+            <div class="campo{% if form.modalidade.errors %} tem-erro{% endif %}"><label for="{{ form.modalidade.id_for_label }}">Modalidade</label>{{ form.modalidade }}{% for erro in form.modalidade.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}</div>
+            <div class="campo cheio{% if form.equipe.errors %} tem-erro{% endif %}">
+                <label for="{{ form.equipe.id_for_label }}">Equipe <span>(opcional)</span></label>
+                {{ form.equipe }}
+                {% for erro in form.equipe.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}
                 <small>As equipes vêm do cadastro de Equipes.</small>
             </div>
         </div>

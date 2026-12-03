@@ -1,11 +1,10 @@
-from django.shortcuts import render
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect, render
 
 from equipes.models import Equipe
 
+from .forms import AtletaForm
 from .models import Atleta
-
-# Lista de exemplo do formulário (vira consulta ao banco no cadastro de atletas).
-EQUIPES_FORM = ['Serra Pedal', 'Atletas do Oeste', 'Pedal Potiguar']
 
 
 def atleta_lista(request):
@@ -20,5 +19,25 @@ def atleta_lista(request):
 
 
 def atleta_form(request):
-    # Por enquanto só mostra o formulário; salvar de verdade fica para os próximos itens.
-    return render(request, 'atletas/form.html', {'equipes': EQUIPES_FORM})
+    if request.method == 'POST':
+        form = AtletaForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Atleta cadastrado com sucesso!')
+            return redirect('atletas:lista')
+    else:
+        form = AtletaForm()
+    return render(request, 'atletas/form.html', {'form': form})
+
+
+def atleta_editar(request, pk):
+    atleta = get_object_or_404(Atleta, pk=pk)
+    if request.method == 'POST':
+        form = AtletaForm(request.POST, instance=atleta)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Atleta atualizado com sucesso!')
+            return redirect('atletas:lista')
+    else:
+        form = AtletaForm(instance=atleta)
+    return render(request, 'atletas/form.html', {'form': form, 'atleta': atleta})

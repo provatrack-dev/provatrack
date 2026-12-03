@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Nova equipe{% endblock %}
+{% block title %}{% if equipe %}Editar equipe{% else %}Nova equipe{% endif %}{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'core/css/cadastros.css' %}">
@@ -9,17 +9,17 @@
 
 {% block content %}
 <div class="form-box">
-    <div class="crumb"><a href="{% url 'equipes:lista' %}">Equipes</a> › <b>Nova equipe</b></div>
-    <h1>Nova equipe</h1>
+    <div class="crumb"><a href="{% url 'equipes:lista' %}">Equipes</a> › <b>{% if equipe %}Editar equipe{% else %}Nova equipe{% endif %}</b></div>
+    <h1>{% if equipe %}Editar equipe{% else %}Nova equipe{% endif %}</h1>
     <p class="sub">Cadastre a equipe e escolha em qual modalidade ela compete.</p>
     <form class="painel" method="post">
         {% csrf_token %}
         <div class="grid2">
-            <div class="campo cheio"><label for="nome">Nome <i>*</i></label><input id="nome" name="nome" type="text" placeholder="Nome da equipe"></div>
-            <div class="campo"><label for="sigla">Sigla</label><input id="sigla" name="sigla" type="text" placeholder="Ex.: SPE"><small>Até 10 caracteres.</small></div>
-            <div class="campo"><label for="modalidade">Modalidade</label><select id="modalidade" name="modalidade"><option>Selecione</option><option>Ciclismo</option><option>Atletismo</option><option>Ambas</option></select></div>
-            <div class="campo"><label for="cidade">Cidade</label><input id="cidade" name="cidade" type="text" placeholder="Ex.: Pau dos Ferros"></div>
-            <div class="campo"><label for="uf">UF</label><input id="uf" name="uf" type="text" placeholder="RN" maxlength="2"></div>
+            <div class="campo cheio{% if form.nome.errors %} tem-erro{% endif %}"><label for="{{ form.nome.id_for_label }}">Nome <i>*</i></label>{{ form.nome }}{% for erro in form.nome.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}</div>
+            <div class="campo{% if form.sigla.errors %} tem-erro{% endif %}"><label for="{{ form.sigla.id_for_label }}">Sigla</label>{{ form.sigla }}{% for erro in form.sigla.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}<small>Até 10 caracteres.</small></div>
+            <div class="campo{% if form.modalidade.errors %} tem-erro{% endif %}"><label for="{{ form.modalidade.id_for_label }}">Modalidade</label>{{ form.modalidade }}{% for erro in form.modalidade.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}</div>
+            <div class="campo{% if form.cidade.errors %} tem-erro{% endif %}"><label for="{{ form.cidade.id_for_label }}">Cidade</label>{{ form.cidade }}{% for erro in form.cidade.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}</div>
+            <div class="campo{% if form.uf.errors %} tem-erro{% endif %}"><label for="{{ form.uf.id_for_label }}">UF</label>{{ form.uf }}{% for erro in form.uf.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}</div>
         </div>
         <div class="botoes">
             <button class="btn btn-primario" type="submit">Salvar equipe</button>

@@ -1,6 +1,8 @@
+from django.contrib import messages
 from django.db.models import Count
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, redirect, render
 
+from .forms import EquipeForm
 from .models import Equipe
 
 
@@ -15,5 +17,25 @@ def equipe_lista(request):
 
 
 def equipe_form(request):
-    # Por enquanto só mostra o formulário; salvar de verdade fica para os próximos itens.
-    return render(request, 'equipes/form.html')
+    if request.method == 'POST':
+        form = EquipeForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Equipe cadastrada com sucesso!')
+            return redirect('equipes:lista')
+    else:
+        form = EquipeForm()
+    return render(request, 'equipes/form.html', {'form': form})
+
+
+def equipe_editar(request, pk):
+    equipe = get_object_or_404(Equipe, pk=pk)
+    if request.method == 'POST':
+        form = EquipeForm(request.POST, instance=equipe)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Equipe atualizada com sucesso!')
+            return redirect('equipes:lista')
+    else:
+        form = EquipeForm(instance=equipe)
+    return render(request, 'equipes/form.html', {'form': form, 'equipe': equipe})
