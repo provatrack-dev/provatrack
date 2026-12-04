@@ -465,3 +465,10 @@ td.num2 {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* Campo com erro de validação (usa o mesmo vermelho do .erro do protótipo) */
+.grupo.tem-erro .campo {
+    border-color: #dc2626;
+    background: #fef2f2;
+}

@@ -1,17 +1,17 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Nova prova{% endblock %}
+{% block title %}{% if prova %}Editar prova{% else %}Nova prova{% endif %}{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'core/css/provas.css' %}">
 {% endblock %}
 
 {% block content %}
-<div class="crumb">Início › Provas › <b>Nova prova</b></div>
+<div class="crumb">Início › Provas › <b>{% if prova %}Editar prova{% else %}Nova prova{% endif %}</b></div>
 <div class="cabeca">
     <div>
-        <h1>Nova prova</h1>
+        <h1>{% if prova %}Editar prova{% else %}Nova prova{% endif %}</h1>
         <p>Preencha os dados para cadastrar uma prova.</p>
     </div>
 </div>
@@ -20,27 +20,20 @@
     <section class="painel">
         <h2>Dados da prova</h2>
         <div class="linha um">
-            <div class="grupo"><label>Nome da prova</label><input class="campo" value="Volta Ciclística do Seridó">
-            </div>
+            <div class="grupo{% if form.nome.errors %} tem-erro{% endif %}"><label for="{{ form.nome.id_for_label }}">Nome da prova</label>{{ form.nome }}{% for erro in form.nome.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}</div>
         </div>
         <div class="linha">
-            <div class="grupo"><label>Modalidade</label><select class="campo">
-                    <option>Ciclismo</option>
-                </select></div>
-            <div class="grupo"><label>Data</label><input class="campo" value="15/11/2026"></div>
+            <div class="grupo{% if form.modalidade.errors %} tem-erro{% endif %}"><label for="{{ form.modalidade.id_for_label }}">Modalidade</label>{{ form.modalidade }}{% for erro in form.modalidade.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}</div>
+            <div class="grupo{% if form.data.errors %} tem-erro{% endif %}"><label for="{{ form.data.id_for_label }}">Data</label>{{ form.data }}{% for erro in form.data.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}</div>
         </div>
         <div class="linha">
-            <div class="grupo"><label>Local</label><input class="campo" value="Caicó, RN"></div>
-            <div class="grupo"><label>Distância (km)</label><input class="campo erro" value="">
-                <div class="msg-erro">Informe a distância da prova.</div>
-            </div>
+            <div class="grupo{% if form.local.errors %} tem-erro{% endif %}"><label for="{{ form.local.id_for_label }}">Local</label>{{ form.local }}{% for erro in form.local.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}</div>
+            <div class="grupo{% if form.distancia_km.errors %} tem-erro{% endif %}"><label for="{{ form.distancia_km.id_for_label }}">Distância (km)</label>{{ form.distancia_km }}{% for erro in form.distancia_km.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}</div>
         </div>
         <div class="linha um">
-            <div class="grupo"><label>Status</label><select class="campo">
-                    <option>Inscrições abertas</option>
-                </select><small>Provas encerradas aparecem com o resultado final.</small></div>
+            <div class="grupo{% if form.status.errors %} tem-erro{% endif %}"><label for="{{ form.status.id_for_label }}">Status</label>{{ form.status }}{% for erro in form.status.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}<small>Provas encerradas aparecem com o resultado final.</small></div>
         </div>
-        <div class="acoes"><button class="btn btn-primario">Salvar prova</button><a class="btn btn-secundario"
+        <div class="acoes"><button class="btn btn-primario" type="submit">Salvar prova</button><a class="btn btn-secundario"
                 href="{% url 'provas:lista' %}">Cancelar</a></div>
     </section>
 </form>

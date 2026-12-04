@@ -8,4 +8,5 @@ urlpatterns = [
     path('', views.resultado_lista, name='lista'),
     path('novo/', views.resultado_form, name='novo'),
     path('ranking/', views.ranking_geral, name='ranking'),
+    path('<int:pk>/editar/', views.resultado_editar, name='editar'),
 ]
