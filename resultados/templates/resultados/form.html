@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Lançar resultado{% endblock %}
+{% block title %}{% if resultado %}Editar resultado{% else %}Lançar resultado{% endif %}{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'core/css/resultados.css' %}">
@@ -9,18 +9,18 @@
 
 {% block content %}
         <div class="form-box">
-            <div class="crumb"><a href="{% url 'resultados:lista' %}">Resultados</a> › <b>Lançar resultado</b></div>
-            <h1>Lançar resultado</h1>
+            <div class="crumb"><a href="{% url 'resultados:lista' %}">Resultados</a> › <b>{% if resultado %}Editar resultado{% else %}Lançar resultado{% endif %}</b></div>
+            <h1>{% if resultado %}Editar resultado{% else %}Lançar resultado{% endif %}</h1>
             <p class="sub">Registre a posição, o tempo e os pontos de um atleta em uma prova.</p>
             <div class="aviso">Um atleta só pode ter <b>um resultado por prova</b>.</div>
             <form class="painel" method="post">
                 {% csrf_token %}
                 <div class="grid2">
-                    <div class="campo cheio"><label>Prova <i>*</i></label><select><option>Selecione a prova</option>{% for nome in provas_opcoes %}<option>{{ nome }}</option>{% endfor %}</select></div>
-                    <div class="campo cheio"><label>Atleta <i>*</i></label><select><option>Selecione o atleta</option>{% for nome in atletas_opcoes %}<option>{{ nome }}</option>{% endfor %}</select></div>
-                    <div class="campo"><label>Posição</label><input type="text" placeholder="Ex.: 1"><small>Colocação final na prova.</small></div>
-                    <div class="campo"><label>Tempo</label><input type="text" placeholder="hh:mm:ss"><small>Ex.: 01:32:15</small></div>
-                    <div class="campo"><label>Pontos</label><input type="text" placeholder="Ex.: 100"><small>Usados no ranking geral.</small></div>
+                    <div class="campo cheio{% if form.prova.errors %} tem-erro{% endif %}"><label for="{{ form.prova.id_for_label }}">Prova <i>*</i></label>{{ form.prova }}{% for erro in form.prova.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}</div>
+                    <div class="campo cheio{% if form.atleta.errors %} tem-erro{% endif %}"><label for="{{ form.atleta.id_for_label }}">Atleta <i>*</i></label>{{ form.atleta }}{% for erro in form.atleta.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}</div>
+                    <div class="campo{% if form.posicao.errors %} tem-erro{% endif %}"><label for="{{ form.posicao.id_for_label }}">Posição</label>{{ form.posicao }}{% for erro in form.posicao.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}<small>Colocação final na prova.</small></div>
+                    <div class="campo{% if form.tempo.errors %} tem-erro{% endif %}"><label for="{{ form.tempo.id_for_label }}">Tempo</label>{{ form.tempo }}{% for erro in form.tempo.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}<small>Ex.: 01:32:15</small></div>
+                    <div class="campo{% if form.pontos.errors %} tem-erro{% endif %}"><label for="{{ form.pontos.id_for_label }}">Pontos</label>{{ form.pontos }}{% for erro in form.pontos.errors %}<div class="msg-erro">{{ erro }}</div>{% endfor %}<small>Usados no ranking geral.</small></div>
                 </div>
                 <div class="botoes">
                     <button class="btn btn-primario" type="submit">Salvar resultado</button>

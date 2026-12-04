@@ -1,12 +1,11 @@
-from django.shortcuts import render
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 
 from provas.models import Prova
 
+from .forms import ResultadoForm
 from .models import Resultado
-
-# Dados de exemplo (iguais aos dos protótipos). Nos próximos itens viram o model Resultado.
-PROVAS_OPCOES = ['Corrida Rústica do IFRN', 'Circuito de Pista Alto Oeste', 'Copa Alto Oeste de Ciclismo']
-
 
 
 # modalidade: 'cic' = Ciclismo, 'atl' = Atletismo
@@ -46,13 +45,34 @@ def resultado_lista(request):
     return render(request, 'resultados/lista.html', contexto)
 
 
+def _voltar_para_lista(resultado):
+    # Depois de salvar, volta para a lista já na prova do resultado.
+    return redirect(f"{reverse('resultados:lista')}?prova={resultado.prova_id}")
+
+
 def resultado_form(request):
-    # Por enquanto só mostra o formulário; salvar de verdade fica para os próximos itens.
-    contexto = {
-        'provas_opcoes': PROVAS_OPCOES,
-        'atletas_opcoes': ['Ana Beatriz Lima', 'Camila Ferreira', 'Lucas Medeiros'],
-    }
-    return render(request, 'resultados/form.html', contexto)
+    if request.method == 'POST':
+        form = ResultadoForm(request.POST)
+        if form.is_valid():
+            resultado = form.save()
+            messages.success(request, 'Resultado lançado com sucesso!')
+            return _voltar_para_lista(resultado)
+    else:
+        form = ResultadoForm()
+    return render(request, 'resultados/form.html', {'form': form})
+
+
+def resultado_editar(request, pk):
+    resultado = get_object_or_404(Resultado, pk=pk)
+    if request.method == 'POST':
+        form = ResultadoForm(request.POST, instance=resultado)
+        if form.is_valid():
+            resultado = form.save()
+            messages.success(request, 'Resultado atualizado com sucesso!')
+            return _voltar_para_lista(resultado)
+    else:
+        form = ResultadoForm(instance=resultado)
+    return render(request, 'resultados/form.html', {'form': form, 'resultado': resultado})
 
 
 def ranking_geral(request):
