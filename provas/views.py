@@ -1,5 +1,7 @@
-from django.shortcuts import get_object_or_404, render
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect, render
 
+from .forms import ProvaForm
 from .models import Prova
 
 
@@ -28,5 +30,25 @@ def prova_detalhe(request, pk):
 
 
 def prova_form(request):
-    # Por enquanto só mostra o formulário; salvar de verdade fica para os próximos itens.
-    return render(request, 'provas/form.html')
+    if request.method == 'POST':
+        form = ProvaForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Prova cadastrada com sucesso!')
+            return redirect('provas:lista')
+    else:
+        form = ProvaForm()
+    return render(request, 'provas/form.html', {'form': form})
+
+
+def prova_editar(request, pk):
+    prova = get_object_or_404(Prova, pk=pk)
+    if request.method == 'POST':
+        form = ProvaForm(request.POST, instance=prova)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Prova atualizada com sucesso!')
+            return redirect('provas:detalhe', pk=prova.pk)
+    else:
+        form = ProvaForm(instance=prova)
+    return render(request, 'provas/form.html', {'form': form, 'prova': prova})

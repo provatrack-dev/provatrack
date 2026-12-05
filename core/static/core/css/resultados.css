@@ -463,3 +463,16 @@ tr.top td {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* Erros de validação do formulário (mesmo estilo do protótipo de provas) */
+.campo.tem-erro input, .campo.tem-erro select {
+    border-color: #dc2626;
+    background: #fef2f2;
+}
+.msg-erro {
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 5px;
+    font-weight: 500;
+}
