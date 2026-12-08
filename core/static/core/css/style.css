@@ -309,3 +309,10 @@ h1 {
   padding: 12px 16px;
   font-size: 14px;
 }
+
+
+/* Botão de contorno vermelho (ex.: "Excluir prova" ao lado de "Editar prova") */
+.btn-secundario.perigo {
+  color: #b42318;
+  border-color: #b42318;
+}

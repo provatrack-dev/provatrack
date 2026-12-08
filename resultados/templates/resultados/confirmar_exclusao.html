@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Excluir resultado{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/resultados.css' %}">
+{% endblock %}
+
+{% block content %}
+        <div class="form-box">
+            <div class="crumb"><a href="{% url 'resultados:lista' %}">Resultados</a> › <b>Excluir resultado</b></div>
+            <h1>Excluir resultado</h1>
+            <p class="sub">Confirme a exclusão. Esta ação não pode ser desfeita.</p>
+            <form class="painel" method="post">
+                {% csrf_token %}
+                <p class="confirma-texto">Deseja realmente excluir o resultado de <b>{{ resultado.atleta.nome }}</b> na prova <b>{{ resultado.prova.nome }}</b> ({{ resultado.posicao }}º lugar)?</p>
+                <div class="aviso-exclusao">Apenas este resultado será apagado. O atleta e a prova continuam cadastrados.</div>
+                <div class="botoes">
+                    <button class="btn btn-perigo" type="submit">Sim, excluir resultado</button>
+                    <a class="btn btn-secundario" href="{% url 'resultados:lista' %}?prova={{ resultado.prova_id }}">Cancelar</a>
+                </div>
+            </form>
+        </div>
+{% endblock %}

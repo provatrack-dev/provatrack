@@ -52,3 +52,13 @@ def prova_editar(request, pk):
     else:
         form = ProvaForm(instance=prova)
     return render(request, 'provas/form.html', {'form': form, 'prova': prova})
+
+def prova_excluir(request, pk):
+    prova = get_object_or_404(Prova, pk=pk)
+    if request.method == 'POST':
+        nome = prova.nome
+        prova.delete()
+        messages.success(request, f'Prova "{nome}" excluída com sucesso!')
+        return redirect('provas:lista')
+    contexto = {'prova': prova, 'qtd_resultados': prova.resultados.count()}
+    return render(request, 'provas/confirmar_exclusao.html', contexto)
