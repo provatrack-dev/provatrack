@@ -39,3 +39,13 @@ def equipe_editar(request, pk):
     else:
         form = EquipeForm(instance=equipe)
     return render(request, 'equipes/form.html', {'form': form, 'equipe': equipe})
+
+def equipe_excluir(request, pk):
+    equipe = get_object_or_404(Equipe, pk=pk)
+    if request.method == 'POST':
+        nome = equipe.nome
+        equipe.delete()
+        messages.success(request, f'Equipe "{nome}" excluída com sucesso!')
+        return redirect('equipes:lista')
+    contexto = {'equipe': equipe, 'qtd_atletas': equipe.atletas.count()}
+    return render(request, 'equipes/confirmar_exclusao.html', contexto)

@@ -37,7 +37,7 @@
                 <td>{{ equipe.cidade_uf }}</td>
                 <td><span class="tag {% if equipe.modalidade == 'ciclismo' %}cic{% elif equipe.modalidade == 'atletismo' %}atl{% else %}amb{% endif %}">{{ equipe.get_modalidade_display }}</span></td>
                 <td>{{ equipe.qtd_atletas }}</td>
-                <td><div class="acoes-linha"><a class="mini" href="{% url 'equipes:editar' equipe.pk %}">Editar</a><a class="mini perigo" href="#">Excluir</a></div></td>
+                                <td><div class="acoes-linha"><a class="mini" href="{% url 'equipes:editar' equipe.pk %}">Editar</a><a class="mini perigo" href="{% url 'equipes:excluir' equipe.pk %}">Excluir</a></div></td>
             </tr>
             {% empty %}
             <tr><td colspan="6">Nenhuma equipe cadastrada.</td></tr>

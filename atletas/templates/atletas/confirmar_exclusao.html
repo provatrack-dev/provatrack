@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Excluir atleta{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/cadastros.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="form-box">
+    <div class="crumb"><a href="{% url 'atletas:lista' %}">Atletas</a> › <b>Excluir atleta</b></div>
+    <h1>Excluir atleta</h1>
+    <p class="sub">Confirme a exclusão. Esta ação não pode ser desfeita.</p>
+    <form class="painel" method="post">
+        {% csrf_token %}
+        <p class="confirma-texto">Deseja realmente excluir o atleta <b>{{ atleta.nome }}</b>?</p>
+        <div class="aviso-exclusao">
+            {% if qtd_resultados == 0 %}
+            Este atleta não tem resultados registrados.
+            {% elif qtd_resultados == 1 %}
+            Atenção: o <b>1 resultado</b> deste atleta também será <b>apagado</b>.
+            {% else %}
+            Atenção: os <b>{{ qtd_resultados }} resultados</b> deste atleta também serão <b>apagados</b>.
+            {% endif %}
+        </div>
+        <div class="botoes">
+            <button class="btn btn-perigo" type="submit">Sim, excluir atleta</button>
+            <a class="btn btn-secundario" href="{% url 'atletas:lista' %}">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

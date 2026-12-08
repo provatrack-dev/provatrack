@@ -41,3 +41,13 @@ def atleta_editar(request, pk):
     else:
         form = AtletaForm(instance=atleta)
     return render(request, 'atletas/form.html', {'form': form, 'atleta': atleta})
+
+def atleta_excluir(request, pk):
+    atleta = get_object_or_404(Atleta, pk=pk)
+    if request.method == 'POST':
+        nome = atleta.nome
+        atleta.delete()
+        messages.success(request, f'Atleta "{nome}" excluído com sucesso!')
+        return redirect('atletas:lista')
+    contexto = {'atleta': atleta, 'qtd_resultados': atleta.resultados.count()}
+    return render(request, 'atletas/confirmar_exclusao.html', contexto)
