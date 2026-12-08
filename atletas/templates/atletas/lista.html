@@ -39,9 +39,9 @@
                 <td><span class="tag {% if atleta.modalidade == 'ciclismo' %}cic{% else %}atl{% endif %}">{{ atleta.get_modalidade_display }}</span></td>
                 <td>{{ atleta.cidade }}</td>
                 <td>{% if atleta.equipe %}{{ atleta.equipe }}{% else %}<span class="tag avulso">Avulso</span>{% endif %}</td>
-                <a class="mini perigo" href="{% url 'atletas:excluir' atleta.pk %}">Excluir</a>
+                                <td><div class="acoes-linha"><a class="mini" href="{% url 'atletas:editar' atleta.pk %}">Editar</a><a class="mini perigo" href="{% url 'atletas:excluir' atleta.pk %}">Excluir</a></div></td>
             </tr>
-            {% empty %}
+            {% empty %}  <tr><td colspan="5">Nenhum atleta cadastrado.</td></tr>
             <tr><td colspan="6">Nenhuma equipe cadastrada.</td></tr>
             {% endfor %}
         </tbody>
