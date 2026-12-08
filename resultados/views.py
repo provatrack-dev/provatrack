@@ -86,3 +86,12 @@ def ranking_geral(request):
     ]
     contexto = {'ranking': ranking, 'podio': podio, 'total_atletas': 128}
     return render(request, 'resultados/ranking.html', contexto)
+
+def resultado_excluir(request, pk):
+    resultado = get_object_or_404(Resultado, pk=pk)
+    if request.method == 'POST':
+        prova_id = resultado.prova_id
+        resultado.delete()
+        messages.success(request, 'Resultado excluído com sucesso!')
+        return redirect(f"{reverse('resultados:lista')}?prova={prova_id}")
+    return render(request, 'resultados/confirmar_exclusao.html', {'resultado': resultado})

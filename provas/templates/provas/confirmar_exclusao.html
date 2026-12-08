@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Excluir prova{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/provas.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="crumb">Início › Provas › <b>Excluir prova</b></div>
+<div class="cabeca">
+    <div>
+        <h1>Excluir prova</h1>
+        <p>Confirme a exclusão. Esta ação não pode ser desfeita.</p>
+    </div>
+</div>
+<form method="post">
+    {% csrf_token %}
+    <section class="painel">
+        <p class="confirma-texto">Deseja realmente excluir a prova <b>{{ prova.nome }}</b>?</p>
+        <div class="aviso-exclusao">
+            {% if qtd_resultados == 0 %}
+            Esta prova não tem resultados lançados.
+            {% elif qtd_resultados == 1 %}
+            Atenção: o <b>1 resultado</b> desta prova também será <b>apagado</b>.
+            {% else %}
+            Atenção: os <b>{{ qtd_resultados }} resultados</b> desta prova também serão <b>apagados</b>.
+            {% endif %}
+        </div>
+        <div class="acoes"><button class="btn btn-perigo" type="submit">Sim, excluir prova</button><a class="btn btn-secundario"
+                href="{% url 'provas:detalhe' prova.pk %}">Cancelar</a></div>
+    </section>
+</form>
+{% endblock %}
