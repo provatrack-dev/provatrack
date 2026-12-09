@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.db.models import Count
 from django.shortcuts import get_object_or_404, redirect, render
 
@@ -16,6 +17,7 @@ def equipe_lista(request):
     return render(request, 'equipes/lista.html', contexto)
 
 
+@login_required
 def equipe_form(request):
     if request.method == 'POST':
         form = EquipeForm(request.POST)
@@ -28,6 +30,7 @@ def equipe_form(request):
     return render(request, 'equipes/form.html', {'form': form})
 
 
+@login_required
 def equipe_editar(request, pk):
     equipe = get_object_or_404(Equipe, pk=pk)
     if request.method == 'POST':
@@ -40,6 +43,7 @@ def equipe_editar(request, pk):
         form = EquipeForm(instance=equipe)
     return render(request, 'equipes/form.html', {'form': form, 'equipe': equipe})
 
+@login_required
 def equipe_excluir(request, pk):
     equipe = get_object_or_404(Equipe, pk=pk)
     if request.method == 'POST':

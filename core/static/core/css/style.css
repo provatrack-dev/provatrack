@@ -316,3 +316,10 @@ h1 {
   color: #b42318;
   border-color: #b42318;
 }
+
+
+/* Navbar com usuário logado: "Olá, nome" + botão Sair (o visitante vê só "Entrar") */
+.usuario-logado { display: flex; align-items: center; gap: 14px; }
+.usuario-logado .ola { color: #fff; font-size: 14px; font-weight: 500; }
+.usuario-logado form { margin: 0; }
+button.btn-login { background: transparent; cursor: pointer; font-family: inherit; }

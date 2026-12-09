@@ -14,7 +14,7 @@
         <h1>Provas</h1>
         <p>Acompanhe as provas de ciclismo e atletismo cadastradas.</p>
     </div>
-    <a class="btn btn-primario" href="{% url 'provas:nova' %}">+ Nova prova</a>
+    {% if user.is_authenticated %}<a class="btn btn-primario" href="{% url 'provas:nova' %}">+ Nova prova</a>{% endif %}
 </div>
 <div class="resumo">
     <div class="num"><b>{{ total }}</b><span>Provas cadastradas</span></div>

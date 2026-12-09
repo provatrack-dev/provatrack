@@ -120,3 +120,14 @@ main:has(.login-box) {
   color: var(--principal);
   font-weight: 600;
 }
+
+
+.erro-login {
+  background: #fef3f2;
+  border: 1px solid #f3c9c4;
+  color: #b42318;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}

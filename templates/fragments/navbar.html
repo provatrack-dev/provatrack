@@ -19,7 +19,17 @@
             <a href="{% url 'resultados:lista' %}" class="{% if app == 'resultados' %}ativo{% endif %}">Resultados</a>
         </nav>
 
+        {% if user.is_authenticated %}
+        <div class="usuario-logado">
+            <span class="ola">Olá, {{ user.first_name|default:user.username }}</span>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="btn-login" type="submit">Sair</button>
+            </form>
+        </div>
+        {% else %}
         <a class="btn-login{% if rota == 'login' %} ativo{% endif %}" href="{% url 'login' %}">Entrar</a>
+        {% endif %}
     </div>
 </header>
 {% endwith %}
