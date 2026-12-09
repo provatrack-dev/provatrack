@@ -57,6 +57,41 @@ Regra: um atleta só pode ter um resultado por prova.
 - **Resultado pertence a Prova** (N para 1): uma prova gera vários resultados, um por atleta participante.
 - **Atleta e Prova** (N para N): a tabela Resultado faz essa ligação e guarda posição, tempo e pontos.
 
-## Observação sobre o login
+## Regras de exclusão
 
-O login (tela da issue #3) usará o sistema de usuários que o Django já traz pronto, sem entidade extra.
+| Ao excluir | O que acontece |
+|---|---|
+| Equipe | Os atletas continuam cadastrados, como avulsos (`equipe` vira vazio) |
+| Atleta | Os resultados dele são apagados junto |
+| Prova | Os resultados dela são apagados; os atletas continuam |
+
+## Ranking
+
+Não é uma tabela: é calculado na hora a partir dos Resultados. Os pontos de cada atleta são somados em todas as provas (`resultados/ranking.py`, função `calcular_ranking`). Quem não tem resultado não aparece. O filtro por modalidade recalcula as posições dentro da modalidade.
+
+## Login
+
+O sistema usa os usuários que o Django já traz pronto (`django.contrib.auth`), sem entidade extra. O usuário é criado com `python manage.py createsuperuser`. Quem não está logado só consulta; quem está logado também cadastra, edita e exclui.
+
+## Organização em apps
+
+| App | Entidade / função | URLs (prefixo) |
+|---|---|---|
+| `core` | Home, login, logout | `/`, `/login/`, `/logout/` |
+| `equipes` | Equipe | `/equipes/` |
+| `atletas` | Atleta | `/atletas/` |
+| `provas` | Prova | `/provas/` |
+| `resultados` | Resultado e ranking | `/resultados/` |
+
+Cada app tem o seu `urls.py` com `app_name`, então as rotas são usadas pelo nome com namespace, por exemplo `{% url 'atletas:lista' %}` e `reverse('provas:detalhe', args=[1])`.
+
+## Rotas
+
+| Nome | Endereço |
+|---|---|
+| `home` | `/` |
+| `login`, `logout` | `/login/`, `/logout/` |
+| `equipes:lista`, `nova`, `editar`, `excluir` | `/equipes/`, `/equipes/nova/`, `/equipes/<id>/editar/`, `/equipes/<id>/excluir/` |
+| `atletas:lista`, `novo`, `editar`, `excluir` | `/atletas/`, `/atletas/novo/`, `/atletas/<id>/editar/`, `/atletas/<id>/excluir/` |
+| `provas:lista`, `detalhe`, `nova`, `editar`, `excluir` | `/provas/`, `/provas/<id>/`, `/provas/nova/`, `/provas/<id>/editar/`, `/provas/<id>/excluir/` |
+| `resultados:lista`, `ranking`, `novo`, `editar`, `excluir` | `/resultados/`, `/resultados/ranking/`, `/resultados/novo/`, `/resultados/<id>/editar/`, `/resultados/<id>/excluir/` |
