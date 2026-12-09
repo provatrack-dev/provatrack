@@ -38,6 +38,7 @@ def prova_form(request):
             form.save()
             messages.success(request, 'Prova cadastrada com sucesso!')
             return redirect('provas:lista')
+        messages.error(request, 'Não foi possível salvar. Corrija os campos indicados.')
     else:
         form = ProvaForm()
     return render(request, 'provas/form.html', {'form': form})
@@ -52,6 +53,7 @@ def prova_editar(request, pk):
             form.save()
             messages.success(request, 'Prova atualizada com sucesso!')
             return redirect('provas:detalhe', pk=prova.pk)
+        messages.error(request, 'Não foi possível salvar. Corrija os campos indicados.')
     else:
         form = ProvaForm(instance=prova)
     return render(request, 'provas/form.html', {'form': form, 'prova': prova})

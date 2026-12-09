@@ -323,3 +323,15 @@ h1 {
 .usuario-logado .ola { color: #fff; font-size: 14px; font-weight: 500; }
 .usuario-logado form { margin: 0; }
 button.btn-login { background: transparent; cursor: pointer; font-family: inherit; }
+
+
+/* Mensagem de erro (formulário inválido) e página 404 */
+.mensagens li.error {
+  background: #fef3f2;
+  color: #b42318;
+  border-left-color: #b42318;
+}
+
+.erro-pagina { text-align: center; padding: 48px 0; }
+.erro-pagina .erro-codigo { font-size: 64px; font-weight: 800; color: var(--destaque, #FF6B35); margin: 0; }
+.erro-pagina p { color: #667085; margin: 8px 0 24px; }

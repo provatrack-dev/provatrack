@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Página não encontrada{% endblock %}
+
+{% block content %}
+<div class="erro-pagina">
+    <p class="erro-codigo">404</p>
+    <h1>Página não encontrada</h1>
+    <p>O endereço que você abriu não existe ou o item foi excluído.</p>
+    <a class="btn btn-primario" href="{% url 'home' %}">Voltar ao início</a>
+</div>
+{% endblock %}

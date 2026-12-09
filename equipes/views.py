@@ -25,6 +25,7 @@ def equipe_form(request):
             form.save()
             messages.success(request, 'Equipe cadastrada com sucesso!')
             return redirect('equipes:lista')
+        messages.error(request, 'Não foi possível salvar. Corrija os campos indicados.')
     else:
         form = EquipeForm()
     return render(request, 'equipes/form.html', {'form': form})
@@ -39,6 +40,7 @@ def equipe_editar(request, pk):
             form.save()
             messages.success(request, 'Equipe atualizada com sucesso!')
             return redirect('equipes:lista')
+        messages.error(request, 'Não foi possível salvar. Corrija os campos indicados.')
     else:
         form = EquipeForm(instance=equipe)
     return render(request, 'equipes/form.html', {'form': form, 'equipe': equipe})

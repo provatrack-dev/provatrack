@@ -226,3 +226,6 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+.vazio { color: var(--suave); margin: 0; padding: 12px 0; }
