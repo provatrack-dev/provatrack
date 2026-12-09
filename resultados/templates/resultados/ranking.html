@@ -13,14 +13,16 @@
                 <h1>Ranking geral</h1>
                 <p class="sub">Classificação dos atletas pela soma de pontos de todas as provas encerradas.</p>
             </div>
-            <div class="chips"><span class="chip on">Geral</span><span class="chip">Ciclismo</span><span class="chip">Atletismo</span></div>
+            <div class="chips"><a class="chip{% if not modalidade %} on{% endif %}" href="{% url 'resultados:ranking' %}">Geral</a><a class="chip{% if modalidade == 'ciclismo' %} on{% endif %}" href="?modalidade=ciclismo">Ciclismo</a><a class="chip{% if modalidade == 'atletismo' %} on{% endif %}" href="?modalidade=atletismo">Atletismo</a></div>
         </div>
         <div class="tabs"><a href="{% url 'resultados:lista' %}">Resultados por prova</a><a href="{% url 'resultados:ranking' %}" class="on">Ranking geral</a></div>
+        {% if podio %}
         <section class="podio">
             {% for p in podio %}
             <div class="pc {{ p.classe }}"><div class="medalha" style="background:{{ p.cor }}">{{ p.item.pos }}</div><div class="nome">{{ p.item.nome }}</div><div class="eq">{{ p.item.equipe }}</div><div class="pt">{{ p.item.pontos }} <small>pts</small></div></div>
             {% endfor %}
         </section>
+        {% endif %}
         <section class="painel">
             <table>
                 <thead><tr><th>Pos.</th><th>Atleta</th><th>Equipe</th><th>Modalidade</th><th>Provas</th><th>Pontos</th></tr></thead>
@@ -34,6 +36,8 @@
                         <td>{{ r.provas }}</td>
                         <td><div class="celpts"><div class="barra-pts"><i style="width:{{ r.barra }}%"></i></div><b class="pts">{{ r.pontos }}</b></div></td>
                     </tr>
+                    {% empty %}
+                    <tr><td colspan="6">Nenhum atleta com resultados{% if modalidade %} nesta modalidade{% endif %}.</td></tr>
                     {% endfor %}
                 </tbody>
             </table>

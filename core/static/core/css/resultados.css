@@ -476,3 +476,6 @@ tr.top td {
     margin-top: 5px;
     font-weight: 500;
 }
+
+
+a.chip { text-decoration: none; }
