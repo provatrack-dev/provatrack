@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 
@@ -50,6 +51,7 @@ def _voltar_para_lista(resultado):
     return redirect(f"{reverse('resultados:lista')}?prova={resultado.prova_id}")
 
 
+@login_required
 def resultado_form(request):
     if request.method == 'POST':
         form = ResultadoForm(request.POST)
@@ -62,6 +64,7 @@ def resultado_form(request):
     return render(request, 'resultados/form.html', {'form': form})
 
 
+@login_required
 def resultado_editar(request, pk):
     resultado = get_object_or_404(Resultado, pk=pk)
     if request.method == 'POST':
@@ -87,6 +90,7 @@ def ranking_geral(request):
     contexto = {'ranking': ranking, 'podio': podio, 'total_atletas': 128}
     return render(request, 'resultados/ranking.html', contexto)
 
+@login_required
 def resultado_excluir(request, pk):
     resultado = get_object_or_404(Resultado, pk=pk)
     if request.method == 'POST':

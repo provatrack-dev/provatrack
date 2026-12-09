@@ -16,13 +16,17 @@
     </div>
     <form class="painel login" method="post">
         {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {% if form.errors %}
+        <div class="erro-login">Usuário ou senha incorretos. Tente novamente.</div>
+        {% endif %}
         <div class="campo">
             <label for="usuario">Usuário</label>
-            <input id="usuario" name="usuario" type="text" placeholder="Digite seu usuário">
+            <input id="usuario" name="username" type="text" placeholder="Digite seu usuário" value="{{ form.username.value|default:'' }}" autofocus>
         </div>
         <div class="campo">
             <label for="senha">Senha</label>
-            <input id="senha" name="senha" type="password" placeholder="Digite sua senha">
+            <input id="senha" name="password" type="password" placeholder="Digite sua senha">
         </div>
         <div class="linha">
             <label><input type="checkbox" name="lembrar"> Lembrar de mim</label>

@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import ProvaForm
@@ -29,6 +30,7 @@ def prova_detalhe(request, pk):
     return render(request, 'provas/detalhe.html', contexto)
 
 
+@login_required
 def prova_form(request):
     if request.method == 'POST':
         form = ProvaForm(request.POST)
@@ -41,6 +43,7 @@ def prova_form(request):
     return render(request, 'provas/form.html', {'form': form})
 
 
+@login_required
 def prova_editar(request, pk):
     prova = get_object_or_404(Prova, pk=pk)
     if request.method == 'POST':
@@ -53,6 +56,7 @@ def prova_editar(request, pk):
         form = ProvaForm(instance=prova)
     return render(request, 'provas/form.html', {'form': form, 'prova': prova})
 
+@login_required
 def prova_excluir(request, pk):
     prova = get_object_or_404(Prova, pk=pk)
     if request.method == 'POST':

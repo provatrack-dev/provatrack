@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
 from equipes.models import Equipe
@@ -18,6 +19,7 @@ def atleta_lista(request):
     return render(request, 'atletas/lista.html', contexto)
 
 
+@login_required
 def atleta_form(request):
     if request.method == 'POST':
         form = AtletaForm(request.POST)
@@ -30,6 +32,7 @@ def atleta_form(request):
     return render(request, 'atletas/form.html', {'form': form})
 
 
+@login_required
 def atleta_editar(request, pk):
     atleta = get_object_or_404(Atleta, pk=pk)
     if request.method == 'POST':
@@ -42,6 +45,7 @@ def atleta_editar(request, pk):
         form = AtletaForm(instance=atleta)
     return render(request, 'atletas/form.html', {'form': form, 'atleta': atleta})
 
+@login_required
 def atleta_excluir(request, pk):
     atleta = get_object_or_404(Atleta, pk=pk)
     if request.method == 'POST':

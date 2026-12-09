@@ -13,7 +13,7 @@
         <h1>Equipes</h1>
         <p class="sub">Equipes de ciclismo, atletismo ou ambas, com a quantidade de atletas de cada uma.</p>
     </div>
-    <a class="btn btn-primario" href="{% url 'equipes:nova' %}">+ Nova equipe</a>
+    {% if user.is_authenticated %}<a class="btn btn-primario" href="{% url 'equipes:nova' %}">+ Nova equipe</a>{% endif %}
 </div>
 <section class="painel">
     <div class="barra">
@@ -27,7 +27,7 @@
     </div>
     <table>
         <thead>
-            <tr><th>Equipe</th><th>Sigla</th><th>Cidade</th><th>Modalidade</th><th>Atletas</th><th>Ações</th></tr>
+            <tr><th>Equipe</th><th>Sigla</th><th>Cidade</th><th>Modalidade</th><th>Atletas</th>{% if user.is_authenticated %}<th>Ações</th>{% endif %}</tr>
         </thead>
         <tbody>
             {% for equipe in equipes %}
@@ -37,7 +37,7 @@
                 <td>{{ equipe.cidade_uf }}</td>
                 <td><span class="tag {% if equipe.modalidade == 'ciclismo' %}cic{% elif equipe.modalidade == 'atletismo' %}atl{% else %}amb{% endif %}">{{ equipe.get_modalidade_display }}</span></td>
                 <td>{{ equipe.qtd_atletas }}</td>
-                                <td><div class="acoes-linha"><a class="mini" href="{% url 'equipes:editar' equipe.pk %}">Editar</a><a class="mini perigo" href="{% url 'equipes:excluir' equipe.pk %}">Excluir</a></div></td>
+                                {% if user.is_authenticated %}<td><div class="acoes-linha"><a class="mini" href="{% url 'equipes:editar' equipe.pk %}">Editar</a><a class="mini perigo" href="{% url 'equipes:excluir' equipe.pk %}">Excluir</a></div></td>{% endif %}
             </tr>
             {% empty %}
             <tr><td colspan="6">Nenhuma equipe cadastrada.</td></tr>
