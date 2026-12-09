@@ -27,6 +27,7 @@ def atleta_form(request):
             form.save()
             messages.success(request, 'Atleta cadastrado com sucesso!')
             return redirect('atletas:lista')
+        messages.error(request, 'Não foi possível salvar. Corrija os campos indicados.')
     else:
         form = AtletaForm()
     return render(request, 'atletas/form.html', {'form': form})
@@ -41,6 +42,7 @@ def atleta_editar(request, pk):
             form.save()
             messages.success(request, 'Atleta atualizado com sucesso!')
             return redirect('atletas:lista')
+        messages.error(request, 'Não foi possível salvar. Corrija os campos indicados.')
     else:
         form = AtletaForm(instance=atleta)
     return render(request, 'atletas/form.html', {'form': form, 'atleta': atleta})

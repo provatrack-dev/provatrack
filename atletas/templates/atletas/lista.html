@@ -42,7 +42,6 @@
                                 {% if user.is_authenticated %}<td><div class="acoes-linha"><a class="mini" href="{% url 'atletas:editar' atleta.pk %}">Editar</a><a class="mini perigo" href="{% url 'atletas:excluir' atleta.pk %}">Excluir</a></div></td>{% endif %}
             </tr>
             {% empty %}  <tr><td colspan="5">Nenhum atleta cadastrado.</td></tr>
-            <tr><td colspan="6">Nenhuma equipe cadastrada.</td></tr>
             {% endfor %}
         </tbody>
     </table>

@@ -1,6 +1,5 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.db.models import Count, Sum
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 
@@ -9,6 +8,7 @@ from provas.models import Prova
 
 from .forms import ResultadoForm
 from .models import Resultado
+from .ranking import MODALIDADES_RANKING, calcular_ranking
 
 
 def resultado_lista(request):
@@ -48,6 +48,7 @@ def resultado_form(request):
             resultado = form.save()
             messages.success(request, 'Resultado lançado com sucesso!')
             return _voltar_para_lista(resultado)
+        messages.error(request, 'Não foi possível salvar. Corrija os campos indicados.')
     else:
         form = ResultadoForm()
     return render(request, 'resultados/form.html', {'form': form})
@@ -62,13 +63,10 @@ def resultado_editar(request, pk):
             resultado = form.save()
             messages.success(request, 'Resultado atualizado com sucesso!')
             return _voltar_para_lista(resultado)
+        messages.error(request, 'Não foi possível salvar. Corrija os campos indicados.')
     else:
         form = ResultadoForm(instance=resultado)
     return render(request, 'resultados/form.html', {'form': form, 'resultado': resultado})
-
-
-# valor do filtro (?modalidade=) -> classe CSS da tag de modalidade
-MODALIDADES_RANKING = {'ciclismo': 'cic', 'atletismo': 'atl'}
 
 
 def ranking_geral(request):
@@ -76,33 +74,7 @@ def ranking_geral(request):
     if modalidade not in MODALIDADES_RANKING:
         modalidade = ''  # valor inválido ou vazio = ranking geral
 
-    # Soma os pontos e conta as provas de cada atleta; quem não tem resultado fica de fora.
-    atletas = (
-        Atleta.objects.select_related('equipe')
-        .annotate(total_pontos=Sum('resultados__pontos'), total_provas=Count('resultados'))
-        .filter(total_provas__gt=0)
-        .order_by('-total_pontos', 'nome')
-    )
-    total_atletas = atletas.count()
-    if modalidade:
-        atletas = atletas.filter(modalidade=modalidade)
-    atletas = list(atletas)
-
-    maior = atletas[0].total_pontos if atletas else 0
-    ranking = []
-    for posicao, atleta in enumerate(atletas, start=1):
-        ranking.append({
-            'pos': posicao,
-            'iniciais': atleta.iniciais,
-            'nome': atleta.nome,
-            'equipe': atleta.equipe.nome if atleta.equipe else '',
-            'modalidade': MODALIDADES_RANKING[atleta.modalidade],
-            'modalidade_nome': atleta.get_modalidade_display(),
-            'provas': atleta.total_provas,
-            'pontos': atleta.total_pontos,
-            'barra': round(atleta.total_pontos * 100 / maior) if maior else 0,
-        })
-
+    ranking = calcular_ranking(modalidade)
     # Pódio na ordem do protótipo: 2º, 1º e 3º (o 1º fica no meio e maior)
     podio = []
     for indice, cor, classe in [(1, '#98a2b3', ''), (0, '#FF6B35', 'primeiro'), (2, '#b97a4b', '')]:
@@ -112,7 +84,7 @@ def ranking_geral(request):
     contexto = {
         'ranking': ranking,
         'podio': podio,
-        'total_atletas': total_atletas,
+        'total_atletas': Atleta.objects.filter(resultados__isnull=False).distinct().count(),
         'modalidade': modalidade,
     }
     return render(request, 'resultados/ranking.html', contexto)

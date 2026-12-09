@@ -20,53 +20,36 @@
     </div>
 
     <section class="resumo">
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div><div class="num">4</div><div class="rot">Próximas provas</div></div></div>
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></div><div><div class="num">128</div><div class="rot">Atletas cadastrados</div></div></div>
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17.5" cy="9" r="2.8"/><path d="M17 14c3 0 5 2 5 5"/></svg></div><div><div class="num">12</div><div class="rot">Equipes</div></div></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div><div class="num">{{ total_proximas }}</div><div class="rot">Próximas provas</div></div></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></div><div><div class="num">{{ total_atletas }}</div><div class="rot">Atletas cadastrados</div></div></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17.5" cy="9" r="2.8"/><path d="M17 14c3 0 5 2 5 5"/></svg></div><div><div class="num">{{ total_equipes }}</div><div class="rot">Equipes</div></div></div>
     </section>
 
     <div class="grade">
         <section class="painel">
             <div class="painel-topo"><h2>Próximas provas</h2><a href="{% url 'provas:lista' %}">Ver todas</a></div>
+                {% for prova in proximas_provas %}
                 <div class="prova">
-                    <div class="data"><b>08</b><small>NOV</small></div>
-                    <div class="info"><div class="nome">Volta Ciclística de Pau dos Ferros</div><div class="meta">Pau dos Ferros/RN · 85 km</div></div>
-                    <span class="tag cic">Ciclismo</span>
+                    <div class="data"><b>{{ prova.data|date:'d' }}</b><small>{{ prova.data|date:'M'|upper }}</small></div>
+                    <div class="info"><div class="nome">{{ prova.nome }}</div><div class="meta">{{ prova.local }} · {{ prova.distancia_formatada }}</div></div>
+                    <span class="tag {% if prova.modalidade == 'ciclismo' %}cic{% else %}atl{% endif %}">{{ prova.get_modalidade_display }}</span>
                 </div>
-                <div class="prova">
-                    <div class="data"><b>22</b><small>NOV</small></div>
-                    <div class="info"><div class="nome">Meia Maratona do Alto Oeste</div><div class="meta">Pau dos Ferros/RN · 21,1 km</div></div>
-                    <span class="tag atl">Atletismo</span>
-                </div>
-                <div class="prova">
-                    <div class="data"><b>06</b><small>DEZ</small></div>
-                    <div class="info"><div class="nome">Desafio MTB Serra de Martins</div><div class="meta">Martins/RN · 45 km</div></div>
-                    <span class="tag cic">Ciclismo</span>
-                </div>
-                <div class="prova">
-                    <div class="data"><b>13</b><small>DEZ</small></div>
-                    <div class="info"><div class="nome">Corrida de Fim de Ano 10K</div><div class="meta">Mossoró/RN · 10 km</div></div>
-                    <span class="tag atl">Atletismo</span>
-                </div>
+                {% empty %}
+                <p class="vazio">Nenhuma prova aberta no momento.</p>
+                {% endfor %}
         </section>
 
         <section class="painel">
             <div class="painel-topo"><h2>Top 3 do ranking</h2><a href="{% url 'resultados:ranking' %}">Ranking completo</a></div>
+                {% for r in top3 %}
                 <div class="rank">
-                    <div class="pos">1</div>
-                    <div class="info"><div class="nome">Lucas Medeiros</div><div class="meta">Equipe Serra Pedal · Ciclismo</div></div>
-                    <div class="pts">320 <small>pts</small></div>
+                    <div class="pos">{{ r.pos }}</div>
+                    <div class="info"><div class="nome">{{ r.nome }}</div><div class="meta">{% if r.equipe %}{{ r.equipe }}{% else %}Avulso{% endif %} · {{ r.modalidade_nome }}</div></div>
+                    <div class="pts">{{ r.pontos }} <small>pts</small></div>
                 </div>
-                <div class="rank">
-                    <div class="pos">2</div>
-                    <div class="info"><div class="nome">Ana Beatriz Lima</div><div class="meta">Atletas do Oeste · Atletismo</div></div>
-                    <div class="pts">295 <small>pts</small></div>
-                </div>
-                <div class="rank">
-                    <div class="pos">3</div>
-                    <div class="info"><div class="nome">Rafael Souza</div><div class="meta">Equipe Serra Pedal · Ciclismo</div></div>
-                    <div class="pts">270 <small>pts</small></div>
-                </div>
+                {% empty %}
+                <p class="vazio">Ainda não há resultados lançados.</p>
+                {% endfor %}
         </section>
     </div>
 
