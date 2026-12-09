@@ -1,25 +1,14 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.db.models import Count, Sum
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 
+from atletas.models import Atleta
 from provas.models import Prova
 
 from .forms import ResultadoForm
 from .models import Resultado
-
-
-# modalidade: 'cic' = Ciclismo, 'atl' = Atletismo
-RANKING = [
-    {'pos': 1, 'iniciais': 'LM', 'nome': 'Lucas Medeiros', 'equipe': 'Serra Pedal', 'modalidade': 'cic', 'modalidade_nome': 'Ciclismo', 'provas': 4, 'pontos': 320},
-    {'pos': 2, 'iniciais': 'AL', 'nome': 'Ana Beatriz Lima', 'equipe': 'Atletas do Oeste', 'modalidade': 'atl', 'modalidade_nome': 'Atletismo', 'provas': 4, 'pontos': 295},
-    {'pos': 3, 'iniciais': 'RS', 'nome': 'Rafael Souza', 'equipe': 'Serra Pedal', 'modalidade': 'cic', 'modalidade_nome': 'Ciclismo', 'provas': 4, 'pontos': 270},
-    {'pos': 4, 'iniciais': 'CF', 'nome': 'Camila Ferreira', 'equipe': 'Atletas do Oeste', 'modalidade': 'atl', 'modalidade_nome': 'Atletismo', 'provas': 3, 'pontos': 240},
-    {'pos': 5, 'iniciais': 'MC', 'nome': 'Mariana Costa', 'equipe': 'Pedal Potiguar', 'modalidade': 'cic', 'modalidade_nome': 'Ciclismo', 'provas': 3, 'pontos': 215},
-    {'pos': 6, 'iniciais': 'JA', 'nome': 'João Pedro Alves', 'equipe': '', 'modalidade': 'atl', 'modalidade_nome': 'Atletismo', 'provas': 3, 'pontos': 190},
-    {'pos': 7, 'iniciais': 'TN', 'nome': 'Thiago Nogueira', 'equipe': 'Corredores do Alto Oeste', 'modalidade': 'atl', 'modalidade_nome': 'Atletismo', 'provas': 2, 'pontos': 170},
-    {'pos': 8, 'iniciais': 'LD', 'nome': 'Larissa Duarte', 'equipe': 'Sertão Sport', 'modalidade': 'atl', 'modalidade_nome': 'Atletismo', 'provas': 2, 'pontos': 150},
-]
 
 
 def resultado_lista(request):
@@ -78,17 +67,56 @@ def resultado_editar(request, pk):
     return render(request, 'resultados/form.html', {'form': form, 'resultado': resultado})
 
 
+# valor do filtro (?modalidade=) -> classe CSS da tag de modalidade
+MODALIDADES_RANKING = {'ciclismo': 'cic', 'atletismo': 'atl'}
+
+
 def ranking_geral(request):
-    maior = RANKING[0]['pontos']
-    ranking = [dict(item, barra=round(item['pontos'] * 100 / maior)) for item in RANKING]
+    modalidade = request.GET.get('modalidade', '')
+    if modalidade not in MODALIDADES_RANKING:
+        modalidade = ''  # valor inválido ou vazio = ranking geral
+
+    # Soma os pontos e conta as provas de cada atleta; quem não tem resultado fica de fora.
+    atletas = (
+        Atleta.objects.select_related('equipe')
+        .annotate(total_pontos=Sum('resultados__pontos'), total_provas=Count('resultados'))
+        .filter(total_provas__gt=0)
+        .order_by('-total_pontos', 'nome')
+    )
+    total_atletas = atletas.count()
+    if modalidade:
+        atletas = atletas.filter(modalidade=modalidade)
+    atletas = list(atletas)
+
+    maior = atletas[0].total_pontos if atletas else 0
+    ranking = []
+    for posicao, atleta in enumerate(atletas, start=1):
+        ranking.append({
+            'pos': posicao,
+            'iniciais': atleta.iniciais,
+            'nome': atleta.nome,
+            'equipe': atleta.equipe.nome if atleta.equipe else '',
+            'modalidade': MODALIDADES_RANKING[atleta.modalidade],
+            'modalidade_nome': atleta.get_modalidade_display(),
+            'provas': atleta.total_provas,
+            'pontos': atleta.total_pontos,
+            'barra': round(atleta.total_pontos * 100 / maior) if maior else 0,
+        })
+
     # Pódio na ordem do protótipo: 2º, 1º e 3º (o 1º fica no meio e maior)
-    podio = [
-        {'item': ranking[1], 'cor': '#98a2b3', 'classe': ''},
-        {'item': ranking[0], 'cor': '#FF6B35', 'classe': 'primeiro'},
-        {'item': ranking[2], 'cor': '#b97a4b', 'classe': ''},
-    ]
-    contexto = {'ranking': ranking, 'podio': podio, 'total_atletas': 128}
+    podio = []
+    for indice, cor, classe in [(1, '#98a2b3', ''), (0, '#FF6B35', 'primeiro'), (2, '#b97a4b', '')]:
+        if indice < len(ranking):
+            podio.append({'item': ranking[indice], 'cor': cor, 'classe': classe})
+
+    contexto = {
+        'ranking': ranking,
+        'podio': podio,
+        'total_atletas': total_atletas,
+        'modalidade': modalidade,
+    }
     return render(request, 'resultados/ranking.html', contexto)
+
 
 @login_required
 def resultado_excluir(request, pk):
